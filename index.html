@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OFFGRID — Gear for the Untamed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================
+       VARIABLES & RESET
+    ========================================= */
+    :root {
+      --bg:           #0f0e0d;
+      --surface:      #181614;
+      --surface-2:    #201e1b;
+      --border:       #2e2b27;
+      --gold:         #c9a84c;
+      --text:         #e2d9cc;
+      --text-muted:   #8a8077;
+      --text-dim:     #5a554e;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 15px;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.7;
+    }
+
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 400; }
+    a { text-decoration: none; color: inherit; }
+
+    /* =========================================
+       CONTAINER
+    ========================================= */
+    .container {
+      width: 1000px;
+      max-width: 92%;
+      margin: 0 auto;
+    }
+
+    /* =========================================
+       NAVBAR
+    ========================================= */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(46,43,39,0.7);
+      background: rgba(15,14,13,0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .navbar .container { display: flex; align-items: center; justify-content: space-between; }
+    .navbar-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--text);
+    }
+    .navbar-logo span { color: var(--gold); }
+    .navbar-links { list-style: none; display: flex; gap: 36px; padding: 0; }
+    .navbar-links li a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .navbar-links li a:hover { color: var(--gold); }
+
+    /* =========================================
+       BUTTON
+    ========================================= */
+    .btn-primary {
+      display: inline-block;
+      padding: 12px 32px;
+      border: 1px solid var(--gold);
+      border-radius: 3px;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      background: var(--gold);
+      color: var(--bg);
+      box-shadow: 0 4px 24px rgba(201,168,76,0.3);
+    }
+    .btn-ghost {
+      display: inline-block;
+      padding: 10px 26px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: transparent;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--text-muted); color: var(--text); }
+
+    /* =========================================
+       BANNER
+    ========================================= */
+    .banner {
+      background-image:
+        linear-gradient(to bottom, rgba(15,14,13,0.25) 0%, rgba(15,14,13,0.7) 65%, rgba(15,14,13,1) 100%),
+        url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      padding: 180px 0 120px;
+      text-align: center;
+    }
+    .banner .container { display: flex; flex-direction: column; align-items: center; }
+    .banner-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .banner h1 {
+      font-size: 5rem;
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      margin-bottom: 20px;
+      max-width: 700px;
+    }
+    .banner h1 em { font-style: italic; color: var(--gold); }
+    .banner h2 {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 44px;
+      max-width: 420px;
+      line-height: 1.8;
+    }
+    .banner-actions { display: flex; gap: 16px; align-items: center; }
+
+    /* =========================================
+       SECTION
+    ========================================= */
+    .section { padding: 80px 0; }
+    .section-alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 2.6rem;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      line-height: 1.8;
+      margin-bottom: 48px;
+    }
+
+    /* =========================================
+       CARDS GRID
+    ========================================= */
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .card {
+      flex-basis: 280px;
+      flex-grow: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.55), 0 2px 8px rgba(201,168,76,0.08);
+    }
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.8) saturate(0.65);
+      transition: filter 0.3s;
+    }
+    .card:hover img { filter: brightness(0.95) saturate(0.85); }
+    .card-body { padding: 24px 26px 28px; flex-grow: 1; display: flex; flex-direction: column; }
+    .card-tag {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .card h3 {
+      font-size: 1.45rem;
+      color: var(--text);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      flex-grow: 1;
+      margin-bottom: 20px;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .card-price { font-family: var(--font-display); font-size: 1.2rem; color: var(--text); }
+    .card-price span { font-family: var(--font-body); font-size: 0.75rem; color: var(--text-muted); margin-left: 4px; }
+
+    /* =========================================
+       FOOTER
+    ========================================= */
+    .footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+    }
+    .footer .container { display: flex; align-items: center; justify-content: space-between; }
+    .footer-logo { font-family: var(--font-display); font-size: 1.3rem; letter-spacing: 0.08em; }
+    .footer-logo span { color: var(--gold); }
+    .footer-copy { font-size: 0.75rem; color: var(--text-dim); letter-spacing: 0.04em; }
+    .list-inline { list-style: none; padding-left: 0; }
+    .list-inline > li { display: inline; padding: 0 16px; }
+    .list-inline > li a {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .list-inline > li a:hover { color: var(--gold); }
+
+    /* =========================================
+       RESPONSIVE
+    ========================================= */
+    @media (max-width: 720px) {
+      .banner h1 { font-size: 3rem; }
+      .banner-actions { flex-direction: column; }
+      .navbar-links { display: none; }
+      .footer .container { flex-direction: column; gap: 20px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="navbar-logo">OFF<span>GRID</span></a>
+      <ul class="navbar-links">
+        <li><a href="#gear">Gear</a></li>
+        <li><a href="#experiences">Experiences</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- BANNER -->
+  <div class="banner">
+    <div class="container">
+      <p class="banner-eyebrow">Paris &rarr; Everywhere Else</p>
+      <h1>Gear for the <em>Untamed</em></h1>
+      <h2>Curated equipment and guided experiences for urban adventurers who refuse to stay inside.</h2>
+      <div class="banner-actions">
+        <a href="#gear" class="btn-primary">Shop the Collection</a>
+        <a href="#experiences" class="btn-ghost">View Experiences</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- GEAR SECTION -->
+  <div class="section" id="gear">
+    <div class="container">
+      <p class="section-label">The Collection</p>
+      <h2 class="section-title">Built for Real Terrain</h2>
+      <p class="section-subtitle">No gimmicks. Just well-made gear that holds up whether you're on a ridge, in an abandoned factory, or camping three hours from Paris.</p>
+      <div class="cards">
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=600&q=80" alt="Trail Pack" />
+          <div class="card-body">
+            <p class="card-tag">Carry</p>
+            <h3>Ridge 28L Backpack</h3>
+            <p>Minimalist waterproof shell with a floating lid and easy-access side pockets. Designed for day hikes that turn into overnights.</p>
+            <div class="card-footer">
+              <p class="card-price">€189 <span>/ unit</span></p>
+              <a href="#" class="btn-ghost">View</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&q=80" alt="Headlamp" />
+          <div class="card-body">
+            <p class="card-tag">Light</p>
+            <h3>Shadow Pro Headlamp</h3>
+            <p>1000-lumen output with red night-vision mode. Rechargeable via USB-C. The go-to for urbex, night hikes, and cave exploration.</p>
+            <div class="card-footer">
+              <p class="card-price">€74 <span>/ unit</span></p>
+              <a href="#" class="btn-ghost">View</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=600&q=80" alt="Bivouac Shelter" />
+          <div class="card-body">
+            <p class="card-tag">Shelter</p>
+            <h3>Bivouac Ultralight Tent</h3>
+            <p>600g single-wall shelter with full mesh inner. Sets up in under 3 minutes. Perfect for anyone who moves fast and sleeps light.</p>
+            <div class="card-footer">
+              <p class="card-price">€310 <span>/ unit</span></p>
+              <a href="#" class="btn-ghost">View</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCES SECTION -->
+  <div class="section section-alt" id="experiences">
+    <div class="container">
+      <p class="section-label">Guided Experiences</p>
+      <h2 class="section-title">Get Out of the City</h2>
+      <p class="section-subtitle">Weekend micro-expeditions departing from Paris. Small groups, no tourist fluff, real terrain.</p>
+      <div class="cards">
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1533240332313-0db49b459ad6?w=600&q=80" alt="Bouldering" />
+          <div class="card-body">
+            <p class="card-tag">Climbing</p>
+            <h3>Fontainebleau Bouldering</h3>
+            <p>45 min from Paris. A full day on the sandstone boulders of Europe's best outdoor climbing forest. All levels welcome.</p>
+            <div class="card-footer">
+              <p class="card-price">€65 <span>/ person</span></p>
+              <a href="#" class="btn-ghost">Book</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=600&q=80" alt="Night Urbex" />
+          <div class="card-body">
+            <p class="card-tag">Urban Exploration</p>
+            <h3>Paris After Dark</h3>
+            <p>A guided night urbex tour of forgotten industrial spaces around Paris. Small group of 4 max. Bring a headlamp.</p>
+            <div class="card-footer">
+              <p class="card-price">€90 <span>/ person</span></p>
+              <a href="#" class="btn-ghost">Book</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1487730116645-74489c95b41b?w=600&q=80" alt="Vosges Trek" />
+          <div class="card-body">
+            <p class="card-tag">Camping</p>
+            <h3>Vosges Overnight Trek</h3>
+            <p>A 2-day bivouac in the Vosges mountains. Wild camping, no huts. Full gear list and trail map provided. 3h from Paris.</p>
+            <div class="card-footer">
+              <p class="card-price">€120 <span>/ person</span></p>
+              <a href="#" class="btn-ghost">Book</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT SECTION -->
+  <div class="section" id="about">
+    <div class="container">
+      <p class="section-label">The Story</p>
+      <h2 class="section-title">Why OFFGRID Exists</h2>
+      <p class="section-subtitle">Built by people who were tired of overpriced gear and over-curated outdoor influencer culture. We source what we actually use, and we take people to places we actually go.</p>
+      <a href="#contact" class="btn-primary">Work With Us</a>
+    </div>
+  </div>
+
+  <!-- CONTACT FORM -->
+  <div class="section section-alt" id="contact-form">
+    <div class="container">
+      <p class="section-label">Contact</p>
+      <h2 class="section-title">Let's Talk</h2>
+      <p class="section-subtitle">Got a question about gear, want to book an experience, or just want to connect? Drop us a message below.</p>
+      <div style="min-height: 480px; border-radius: 10px; overflow: hidden;">
+        <div data-tf-live="01KM09NQ0XEKRTW0FA39H5MGZJ"></div>
+        <script src="//embed.typeform.com/next/embed.js"></script>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <p class="footer-logo">OFF<span>GRID</span></p>
+      <p class="footer-copy">&copy; 2025 OFFGRID. Built in Paris.</p>
+      <ul class="list-inline">
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">GitHub</a></li>
+        <li><a href="mailto:hello@offgrid.co">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>
